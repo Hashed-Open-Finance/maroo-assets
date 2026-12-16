@@ -4,13 +4,16 @@
   "description": "Generate Blockscout precompiles JSON for Maroo Chain",
   "type": "module",
   "packageManager": "pnpm@9.14.2",
+  "imports": {
+    "#cosmos-evm/*": "./vendor/cosmos-evm/*"
+  },
   "scripts": {
     "build": "tsc",
+    "sync:cosmos-evm": "tsx scripts/sync-cosmos-evm.ts",
     "generate": "tsx scripts/generate.ts"
   },
   "dependencies": {
-    "cosmos-evm-contracts": "^0.0.13",
-    "maroo-contracts": "^0.0.4"
+    "@maroo-chain/contracts": "0.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

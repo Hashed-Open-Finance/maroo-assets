@@ -32,17 +32,38 @@ Use this URL as the precompiles asset path in Blockscout settings so the explore
 
 ## Precompile list
 
+The list follows Maroo v0.11.1's default active precompiles. The five Maroo-specific entries use the v0.11.1 interfaces.
+
 | Name | Address | ABI/source |
 |------|---------|------------|
 | P256 | `0x0000000000000000000000000000000000000100` | Defined in this repo (EIP-7212 / Cosmos EVM) |
-| Bech32 | `0x0000000000000000000000000000000000000400` | cosmos-evm-contracts |
-| Staking | `0x0000000000000000000000000000000000000800` | cosmos-evm-contracts |
-| Distribution | `0x0000000000000000000000000000000000000801` | cosmos-evm-contracts |
-| Bank | `0x0000000000000000000000000000000000000804` | cosmos-evm-contracts |
-| Gov | `0x0000000000000000000000000000000000000805` | cosmos-evm-contracts |
-| Slashing | `0x0000000000000000000000000000000000000806` | cosmos-evm-contracts |
-| OKRW | `0x1000000000000000000000000000000000000001` | maroo-contracts |
-| PCL | `0x1000000000000000000000000000000000000005` | maroo-contracts |
+| Bech32 | `0x0000000000000000000000000000000000000400` | DELIGHT-LABS/evm |
+| Staking | `0x0000000000000000000000000000000000000800` | DELIGHT-LABS/evm |
+| Distribution | `0x0000000000000000000000000000000000000801` | DELIGHT-LABS/evm |
+| Gov | `0x0000000000000000000000000000000000000805` | DELIGHT-LABS/evm |
+| Slashing | `0x0000000000000000000000000000000000000806` | DELIGHT-LABS/evm |
+| OKRW | `0x1000000000000000000000000000000000000001` | @maroo-chain/contracts |
+| PCL | `0x1000000000000000000000000000000000000005` | @maroo-chain/contracts |
+| EAS | `0x1000000000000000000000000000000000000009` | @maroo-chain/contracts |
+| AGENT | `0x100000000000000000000000000000000000000A` | @maroo-chain/contracts |
+| Privacy | `0x100000000000000000000000000000000000000b` | @maroo-chain/contracts |
+
+## Updating Cosmos EVM
+
+Use the `github.com/cosmos/evm` replacement tag from the target Maroo release's `go.mod`.
+For Maroo v0.11.1:
+
+```bash
+pnpm sync:cosmos-evm v0.7.4-maro
+pnpm generate
+```
+
+The sync downloads each Solidity interface and the `abi.json` embedded by the chain
+from [DELIGHT-LABS/evm](https://github.com/DELIGHT-LABS/evm). The Solidity files retain their
+`LGPL-3.0-only` SPDX headers.
+Commit `vendor/cosmos-evm/` and the regenerated JSON together, including the tag in the
+commit message (e.g. `chore: sync Cosmos EVM precompiles from v0.7.4-maro`).
+Normal generation reads local files and requires no download or Solidity compiler.
 
 ## Adding new precompiles
 
@@ -51,25 +72,21 @@ When new precompiles are added to the chain, follow these steps.
 ### 1. Register address and name (`src/config.ts`)
 
 - Add the address to `PRECOMPILE_ADDRESSES` as `Name: "0x..."`.
-- If the precompile comes from **cosmos-evm-contracts** → add the name to the `COSMOS_EVM_NAMES` array.
-- If it comes from **maroo-contracts** → add the name to the `MAROO_NAMES` array.
-- If it’s **custom** (not from either package) → add the name to `COSMOS_EVM_NAMES` and define ABI/source in a separate module (see step 2).
+- For **DELIGHT-LABS/evm**, add the name to `COSMOS_EVM_NAMES`.
+- If it comes from **@maroo-chain/contracts** → add the name to the `MAROO_NAMES` array.
 
 ### 2. Wire ABI and source
 
-- **From cosmos-evm-contracts**  
-  - In `src/cosmos-evm.ts`, import the module (e.g. `abi/precompiles/<module>/<Interface>`).  
-  - Add the name and paths to `COSMOS_ABI_MAP` and `COSMOS_SOL_PATHS`.  
-  - If the name is already in `COSMOS_EVM_NAMES`, it will be picked up automatically by `collectCosmosEvmPrecompiles()`.
+- **From DELIGHT-LABS/evm**
+  - Add `<module>/<Interface>.sol` to `COSMOS_SOL_PATHS` in `src/cosmos-evm.ts`.
+  - Run the sync command above to fetch the interface and its adjacent `abi.json`.
 
-- **From maroo-contracts**  
-  - In `src/maroo.ts`, import the module (e.g. `abi/precompiles/<module>/<Interface>`).  
-  - Add the name and paths to `MAROO_ABI_MAP` and `MAROO_SOL_PATHS`.  
+- **From @maroo-chain/contracts**
+  - In `src/maroo.ts`, import the ABI from `@maroo-chain/contracts/abi/precompiles/<module>/<Interface>`.
+  - Add the ABI to `MAROO_ABI_MAP` and the path relative to `@maroo-chain/contracts/precompiles/` to `MAROO_SOL_PATHS`.
   - `collectMarooPrecompiles()` iterates over `MAROO_NAMES`, so adding the name in step 1 is enough for it to be collected.
 
-- **Custom** (precompile not in any package)  
-  - Create a new file under `src/` (e.g. `src/NewPrecompile.ts`) and export the ABI array and Solidity source string.  
-  - In `src/cosmos-evm.ts` (or a dedicated collector), import that export and push an entry manually (similar to the P256 handling at the start of `collectCosmosEvmPrecompiles()`).
+- **Custom**: follow `src/p256.ts` and handle the entry explicitly in the collector.
 
 ### 3. Generate and verify
 
@@ -81,5 +98,5 @@ Confirm the new precompile appears in `output/precompiles-maroo.json`, then add 
 
 ## Dependencies
 
-- **[cosmos-evm-contracts](https://www.npmjs.com/package/cosmos-evm-contracts)** — P256 (manual), Bech32, Staking, Distribution, Bank, Gov, Slashing interfaces/ABI
-- **[maroo-contracts](https://www.npmjs.com/package/maroo-contracts)** — OKRW, PCL interfaces/ABI
+- **[Vendored Cosmos EVM](vendor/cosmos-evm/)** — Bech32, Staking, Distribution, Gov, Slashing interfaces/ABI
+- **[@maroo-chain/contracts](https://www.npmjs.com/package/@maroo-chain/contracts)** — OKRW, PCL, EAS, AGENT, Privacy interfaces/ABI
