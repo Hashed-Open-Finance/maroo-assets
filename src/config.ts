@@ -1,20 +1,19 @@
 /**
  * Precompile address and name mapping for Maroo testnet.
- * ABI/source: P256,Bech32,Staking,Distribution,Bank,Gov,Slashing from cosmos-evm-contracts;
- * OKRW,PCL from maroo-contracts.
+ * Maroo-specific addresses follow Maroo v0.11.1 config/constants.go.
  */
 export const PRECOMPILE_ADDRESSES = {
   P256: "0x0000000000000000000000000000000000000100",
   Bech32: "0x0000000000000000000000000000000000000400",
   Staking: "0x0000000000000000000000000000000000000800",
   Distribution: "0x0000000000000000000000000000000000000801",
-  Bank: "0x0000000000000000000000000000000000000804",
   Gov: "0x0000000000000000000000000000000000000805",
   Slashing: "0x0000000000000000000000000000000000000806",
   OKRW: "0x1000000000000000000000000000000000000001",
   PCL: "0x1000000000000000000000000000000000000005",
   EAS: "0x1000000000000000000000000000000000000009",
   AGENT: "0x100000000000000000000000000000000000000A",
+  Privacy: "0x100000000000000000000000000000000000000b",
 } as const;
 
 export const COSMOS_EVM_NAMES = [
@@ -22,12 +21,11 @@ export const COSMOS_EVM_NAMES = [
   "Bech32",
   "Staking",
   "Distribution",
-  "Bank",
   "Gov",
   "Slashing",
 ] as const;
 
-export const MAROO_NAMES = ["OKRW", "PCL", "EAS", "AGENT"] as const;
+export const MAROO_NAMES = ["OKRW", "PCL", "EAS", "AGENT", "Privacy"] as const;
 
 export type CosmosEvmPrecompileName = (typeof COSMOS_EVM_NAMES)[number];
 export type MarooPrecompileName = (typeof MAROO_NAMES)[number];
