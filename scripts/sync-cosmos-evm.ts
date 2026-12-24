@@ -5,7 +5,7 @@ import { COSMOS_SOL_PATHS, parseInterface } from "../src/cosmos-evm.js";
 
 const tag = process.argv[2];
 if (!tag || !/^v\d+\.\d+\.\d+[-\w.]*$/.test(tag)) {
-  throw new Error("Usage: pnpm sync:cosmos-evm <tag> (e.g. v0.7.4-maro)");
+  throw new Error("Usage: pnpm sync:cosmos-evm <tag> (e.g. v0.7.5-maroo.2)");
 }
 
 async function download(path: string): Promise<string> {

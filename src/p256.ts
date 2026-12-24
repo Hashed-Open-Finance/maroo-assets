@@ -1,7 +1,6 @@
 /**
  * P256 precompile (secp256r1 verification) at 0x100.
- * Not exported by cosmos-evm-contracts; defined per Cosmos EVM / EIP-7212.
- * Input: 160 bytes (hash, r, s, x, y). Output: 32 bytes (1 = success, 0 = fail).
+ * Maroo v0.12.0 enables it through Osaka. The ABI is for explorer display.
  */
 export const P256_ABI = [
   {
@@ -20,20 +19,21 @@ export const P256_ABI = [
 ] as const;
 
 export const P256_SOURCE = `// SPDX-License-Identifier: Apache-2.0
-// P256 precompile: secp256r1 signature verification (EIP-7212 / Cosmos EVM).
+// Osaka P256VERIFY precompile for secp256r1 signature verification.
 // Address: 0x0000000000000000000000000000000000000100
-// Input: 160 bytes (messageHash, r, s, pubkey x, pubkey y). Output: 32 bytes (1 = success).
+// The precompile reads 160 raw bytes (messageHash, r, s, pubkey x, pubkey y) without a selector.
+// It returns a 32-byte word containing 1 on success or empty data on failure.
 
 pragma solidity >=0.4.21 <0.9.0;
 
 interface IP256 {
-    /// @notice Verifies a P256 (secp256r1) signature.
+    /// @notice Explorer representation of P256 (secp256r1) signature verification.
     /// @param hash Message hash (32 bytes)
     /// @param r Signature r component (32 bytes)
     /// @param s Signature s component (32 bytes)
     /// @param x Public key x coordinate (32 bytes)
     /// @param y Public key y coordinate (32 bytes)
-    /// @return 1 if signature is valid, 0 otherwise
+    /// @return A 32-byte word with value 1 on success.
     function verify(
         bytes32 hash,
         bytes32 r,

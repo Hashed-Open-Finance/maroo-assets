@@ -32,11 +32,11 @@ Use this URL as the precompiles asset path in Blockscout settings so the explore
 
 ## Precompile list
 
-The list follows Maroo v0.11.1's default active precompiles. The five Maroo-specific entries use the v0.11.1 interfaces.
+This asset covers the precompiles below from Maroo v0.12.0. The five Maroo-specific entries use `@maroo-chain/contracts` 0.2.0.
 
 | Name | Address | ABI/source |
 |------|---------|------------|
-| P256 | `0x0000000000000000000000000000000000000100` | Defined in this repo (EIP-7212 / Cosmos EVM) |
+| P256 | `0x0000000000000000000000000000000000000100` | Defined in this repo (Osaka P256VERIFY) |
 | Bech32 | `0x0000000000000000000000000000000000000400` | DELIGHT-LABS/evm |
 | Staking | `0x0000000000000000000000000000000000000800` | DELIGHT-LABS/evm |
 | Distribution | `0x0000000000000000000000000000000000000801` | DELIGHT-LABS/evm |
@@ -51,18 +51,18 @@ The list follows Maroo v0.11.1's default active precompiles. The five Maroo-spec
 ## Updating Cosmos EVM
 
 Use the `github.com/cosmos/evm` replacement tag from the target Maroo release's `go.mod`.
-For Maroo v0.11.1:
+For Maroo v0.12.0, run:
 
 ```bash
-pnpm sync:cosmos-evm v0.7.4-maro
+pnpm sync:cosmos-evm v0.7.5-maroo.2
 pnpm generate
 ```
 
 The sync downloads each Solidity interface and the `abi.json` embedded by the chain
 from [DELIGHT-LABS/evm](https://github.com/DELIGHT-LABS/evm). The Solidity files retain their
 `LGPL-3.0-only` SPDX headers.
-Commit `vendor/cosmos-evm/` and the regenerated JSON together, including the tag in the
-commit message (e.g. `chore: sync Cosmos EVM precompiles from v0.7.4-maro`).
+Commit changes in `vendor/cosmos-evm/` separately from the regenerated JSON. Include the
+upstream tag in the vendor commit message.
 Normal generation reads local files and requires no download or Solidity compiler.
 
 ## Adding new precompiles
