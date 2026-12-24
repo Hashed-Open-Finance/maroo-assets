@@ -1,6 +1,6 @@
 /**
  * Precompile address and name mapping for Maroo testnet.
- * Maroo-specific addresses follow Maroo v0.11.1 config/constants.go.
+ * Maroo-specific addresses follow Maroo v0.12.0 config/constants.go.
  */
 export const PRECOMPILE_ADDRESSES = {
   P256: "0x0000000000000000000000000000000000000100",

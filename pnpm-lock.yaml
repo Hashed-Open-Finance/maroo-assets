@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@maroo-chain/contracts':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.2.0
+        version: 0.2.0
     devDependencies:
       '@types/node':
         specifier: ^22.0.0
@@ -180,8 +180,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@maroo-chain/contracts@0.1.0':
-    resolution: {integrity: sha512-jc73jqReJBLZCVsAspsjPENMlYxjvpp44wnBXU089SvDl7v/kpIETuX6+GMzUpDaFEvbxXOD7I1SvDIyM8hWNw==}
+  '@maroo-chain/contracts@0.2.0':
+    resolution: {integrity: sha512-UQWQQ3a3qV1PzN0HA/kaCgpxLQGR49baJ6L1kV6BvBMCxOD6q19+MNlGWVdWTFgsfaFK+nmq0d+zBsF/Y01KOA==}
 
   '@types/node@22.19.15':
     resolution: {integrity: sha512-F0R/h2+dsy5wJAUe3tAU6oqa2qbWY5TpNfL/RGmo1y38hiyO1w3x2jPtt76wmuaJI4DQnOBu21cNXQ2STIUUWg==}
@@ -295,7 +295,7 @@ snapshots:
   '@esbuild/win32-x64@0.27.3':
     optional: true
 
-  '@maroo-chain/contracts@0.1.0': {}
+  '@maroo-chain/contracts@0.2.0': {}
 
   '@types/node@22.19.15':
     dependencies:
