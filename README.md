@@ -94,7 +94,11 @@ pnpm run generate
 ```
 
 Confirm the new precompile appears in `output/precompiles-maroo.json`, then add a row to the **Precompile list** table in this README (name, address, source).
-For Maroo-specific entries, verify that each generated `address` matches the Solidity precompile address constant and the chain configuration.
+For Maroo-specific entries, generation checks the address in `src/config.ts`
+against the corresponding `<NAME>_PRECOMPILED_ADDRESS` constant in the Solidity
+interface. If they differ, check the installed contracts version and the target
+chain release before updating either. Verify the addresses against the chain
+configuration separately, since both local sources can be out of date together.
 
 ## Dependencies
 
