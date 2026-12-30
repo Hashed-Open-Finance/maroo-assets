@@ -29,6 +29,24 @@ const MAROO_SOL_PATHS: Record<MarooPrecompileName, string> = {
   Privacy: "privacy/IPrivacy.sol",
 };
 
+function checkPrecompileAddress(name: MarooPrecompileName, source: string): void {
+  const constant = `${name.toUpperCase()}_PRECOMPILED_ADDRESS`;
+  const declaration = new RegExp(
+    `^\\s*address\\s+constant\\s+${constant}\\s*=\\s*(0x[0-9a-fA-F]{40})\\s*;`,
+    "m",
+  );
+  const declared = declaration.exec(source)?.[1];
+  if (!declared) {
+    throw new Error(`Cannot read ${constant} from ${MAROO_SOL_PATHS[name]}`);
+  }
+  const configured = PRECOMPILE_ADDRESSES[name];
+  if (declared.toLowerCase() !== configured.toLowerCase()) {
+    throw new Error(
+      `${name} address mismatch: src/config.ts has ${configured}, ${MAROO_SOL_PATHS[name]} declares ${declared}`,
+    );
+  }
+}
+
 export interface MarooEntry {
   name: MarooPrecompileName;
   address: string;
@@ -46,6 +64,7 @@ export function collectMarooPrecompiles(): MarooEntry[] {
     if (!abi.length || !source.trim()) {
       throw new Error(`Empty ABI or Solidity source for ${name}`);
     }
+    checkPrecompileAddress(name, source);
     entries.push({
       name,
       address: PRECOMPILE_ADDRESSES[name],
